@@ -17,7 +17,7 @@ ignored, so pasting text or dictating with Voxtype does not trigger the indicato
 
 The indicator appears briefly when switching between keyboard layouts:
 
-![Keyboard layout OSD preview](assets/preview.png)
+![Keyboard layout OSD preview](preview.png)
 
 ## Requirements
 
