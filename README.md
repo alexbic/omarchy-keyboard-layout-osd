@@ -9,7 +9,7 @@ last two layouts or cycle through all of them. Hold **Alt + L** (Mac
 **Option + L**) to choose a language or change modes. The panel uses
 qualified Omarchy theme imports for Qt 6.12 compatibility.
 
-![Keyboard Layout OSD 1.1.0 in Pair mode with English selected](preview.png)
+![Keyboard Layout OSD 1.1.0 settings with EN, RU, ES and DE in Pair mode](preview.png)
 
 ## Requirements
 
@@ -30,8 +30,6 @@ omarchy plugin add https://github.com/alexbic/omarchy-keyboard-layout-osd.git --
 
 The indicator works immediately with your existing layout shortcuts. It
 ignores common virtual keyboards and system buttons. The switcher is opt-in.
-
-![Compact indicator after switching to Russian](indicator.png)
 
 ## Update from 1.0.0
 
@@ -64,8 +62,6 @@ the gesture. Both Shift presses still reach your application.
 **Hold Alt + L for 700 ms**, then release both keys when the settings appear.
 A short tap does nothing. The chooser stays open until you confirm, cancel,
 change layouts externally or reload Hyprland.
-
-![Settings with Russian selected and Cycle enabled](chooser.png)
 
 | Action | Keyboard | Mouse |
 | --- | --- | --- |
@@ -144,4 +140,4 @@ omarchy plugin remove alexbic.keyboard-osd
 
 See [Development](DEVELOPMENT.md) for isolated previews, validation,
 trial upgrades and rollback. Released under the [MIT license](LICENSE).
-Screenshots use Omarchy's Tokyo Night theme and Sunset Lake wallpaper.
+The screenshot uses Omarchy's Solitude theme and Ether wallpaper.

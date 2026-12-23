@@ -58,9 +58,9 @@ Hyprland bindings.
 `bash tests/headless.sh` runs the QML in a disposable headless Sway session
 with a temporary home, fake hyprctl, two simulated keyboards and four layouts.
 It requires Sway, grim, jq and wtype. Use `bash tests/headless.sh --preview`
-to capture three screenshots with Omarchy's bundled Tokyo Night theme. The
-printed PNG path is the Pair view (`preview.png`). Its `-cycle.png` and
-`-indicator.png` siblings correspond to `chooser.png` and `indicator.png`.
+to capture the settings panel using Omarchy's Solitude theme and Ether
+wallpaper. The printed PNG path is the single preview used by the
+marketplace and README (`preview.png`).
 The test checks the version displayed by the panel against `manifest.json`.
 
 Use `--check-window` to test the preview's Alt + L gesture

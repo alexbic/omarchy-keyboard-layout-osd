@@ -19,8 +19,6 @@ if [[ ${1:-} != --isolated ]]; then
   if [[ ${1:-} == --preview ]]; then
     preview=$(mktemp /tmp/keyboard-osd-preview.XXXXXXXX.png)
     cp "$work/menu.png" "$preview"
-    cp "$work/cycle.png" "${preview%.png}-cycle.png"
-    cp "$work/indicator.png" "${preview%.png}-indicator.png"
     echo "$preview"
   fi
   exit
@@ -44,12 +42,14 @@ ShellRoot {
     anchors { top: true; bottom: true; left: true; right: true }
     WlrLayershell.layer: WlrLayer.Background
     exclusionMode: ExclusionMode.Ignore
-    color: "#13141c"
+    color: "#101315"
     Image {
-      anchors.fill: parent
+      // Frame the figure to the right of the centered settings panel.
+      anchors.verticalCenter: parent.verticalCenter
+      width: parent.width * 1.18
+      height: parent.height
       source: Quickshell.env("OSD_WALLPAPER") || ""
       fillMode: Image.PreserveAspectCrop
-      opacity: 0.76
     }
   }
   KeyboardOsd {
@@ -84,6 +84,8 @@ if [[ $* == "-j devices" ]]; then
   if [[ -f $HOME/unavailable ]]; then echo '!'; exit 1; fi
   index=$(cat "$HOME/index")
   printf '{"keyboards":[{"name":"kbd","layout":"us,ru,es,de","active_layout_index":%s},{"name":"usb","layout":"us,ru,es,de","active_layout_index":%s}]}\n' "$index" "$index"
+elif [[ $1 == -j && $2 == --batch && -n ${OSD_WALLPAPER:-} ]]; then
+  echo '{"option":"decoration:rounding","int":6}'
 elif [[ $1 == switchxkblayout && $2 == -- && $4 =~ ^[0-3]$ ]]; then
   if [[ -f $HOME/reject ]]; then exit 1; fi
   if [[ -f $HOME/pause ]]; then
@@ -105,12 +107,14 @@ if [[ ${2:-} == --interactive ]]; then
 fi
 if [[ ${2:-} == --preview ]]; then
   # Use a packaged theme in the disposable HOME for reproducible screenshots.
-  theme=/usr/share/omarchy/themes/tokyo-night
-  mkdir -p "$work/.local/state/omarchy/current/theme"
-  cp "$theme/colors.toml" "$work/.local/state/omarchy/current/theme/"
-  test -r "$theme/backgrounds/4-sunset-lake.webp"
-  export OSD_WALLPAPER="file://$theme/backgrounds/4-sunset-lake.webp"
-  echo 'output * mode 1200x640 scale 2' > "$work/sway.conf"
+  theme=/usr/share/omarchy/themes/solitude
+  target="$work/.local/state/omarchy/current/theme"
+  mkdir -p "$target"
+  cp "$theme/colors.toml" "$target/"
+  printf '[popups]\nborder = "#cacccc"\nborder-width = 1\n' > "$target/shell.toml"
+  test -r "$theme/backgrounds/4-ether.webp"
+  export OSD_WALLPAPER="file://$theme/backgrounds/4-ether.webp"
+  echo 'output * mode 1408x792 scale 2' > "$work/sway.conf"
 else
   echo 'output * mode 800x500' > "$work/sway.conf"
 fi
@@ -292,10 +296,6 @@ check '[false,"","mru",["us"]]'
 # The production double-Shift event commits without any chooser phase.
 ipc fixture gesture toggle
 check '[false,"RU","mru",["ru","us"]]'
-if [[ ${2:-} == --preview ]]; then
-  sleep .35
-  grim "$work/indicator.png"
-fi
 ipc fixture gesture toggle
 check '[false,"EN","mru",["us","ru"]]'
 [[ $(ipc fixture openings) == 0 ]]
@@ -309,8 +309,6 @@ grim "$work/menu.png"
 wtype -s 80 -k Right -k c -s 100
 [[ $(ipc fixture preview) == cycle/1 ]]
 [[ $(ipc wiz.keyboard-osd switchingMode) == mru ]]
-sleep .25
-grim "$work/cycle.png"
 ipc fixture gesture toggle
 wtype -s 80 -k Escape -s 100
 check '[false,"","mru",["us","ru"]]'
