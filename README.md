@@ -4,12 +4,12 @@ See the active keyboard layout in the center of your screen on Omarchy.
 The indicator follows your theme, fades out after 1.1 seconds and leaves
 keyboard and pointer focus with your application.
 
-![Compact keyboard layout indicator](preview.png)
-
 **New in 1.1.0** — optionally double-tap Shift to alternate between your
 last two layouts or cycle through all of them. Hold **Alt + L** (Mac
 **Option + L**) to choose a language or change modes. The panel uses
 qualified Omarchy theme imports for Qt 6.12 compatibility.
+
+![Keyboard Layout OSD 1.1.0 in Pair mode with English selected](preview.png)
 
 ## Requirements
 
@@ -30,6 +30,8 @@ omarchy plugin add https://github.com/alexbic/omarchy-keyboard-layout-osd.git --
 
 The indicator works immediately with your existing layout shortcuts. It
 ignores common virtual keyboards and system buttons. The switcher is opt-in.
+
+![Compact indicator after switching to Russian](indicator.png)
 
 ## Update from 1.0.0
 
@@ -73,6 +75,7 @@ change layouts externally or reload Hyprland.
 | Discard both choices | Esc | Click × at the top right |
 
 The underline marks the selection. The mode icon shows the pending choice.
+The small number below it is the running plugin version.
 Only confirmation changes the saved mode or layout. Keyboard focus moves
 to the chooser while it is open.
 
@@ -141,3 +144,4 @@ omarchy plugin remove alexbic.keyboard-osd
 
 See [Development](DEVELOPMENT.md) for isolated previews, validation,
 trial upgrades and rollback. Released under the [MIT license](LICENSE).
+Screenshots use Omarchy's Tokyo Night theme and Sunset Lake wallpaper.

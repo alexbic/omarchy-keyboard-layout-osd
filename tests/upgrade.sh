@@ -97,7 +97,7 @@ old_panel() {
 old_panel
 echo 'Loaded 1.0.0 fixture'
 python3 tools/trial.py </dev/null
-[[ $(omarchy-shell wiz.keyboard-osd version) == 1.1.0 ]]
+[[ $(omarchy-shell wiz.keyboard-osd version) == "$(jq -r .version manifest.json)" ]]
 python3 tools/trial.py --update
 [[ $(omarchy-shell wiz.keyboard-osd switchingMode) == mru ]]
 python3 tools/trial.py --restore

@@ -20,6 +20,7 @@ if [[ ${1:-} != --isolated ]]; then
     preview=$(mktemp /tmp/keyboard-osd-preview.XXXXXXXX.png)
     cp "$work/menu.png" "$preview"
     cp "$work/cycle.png" "${preview%.png}-cycle.png"
+    cp "$work/indicator.png" "${preview%.png}-indicator.png"
     echo "$preview"
   fi
   exit
@@ -35,8 +36,22 @@ cat >"$work/config/shell.qml" <<'QML'
 import QtQuick
 import Quickshell
 import Quickshell.Io
+import Quickshell.Wayland
 
 ShellRoot {
+  PanelWindow {
+    visible: !!Quickshell.env("OSD_WALLPAPER")
+    anchors { top: true; bottom: true; left: true; right: true }
+    WlrLayershell.layer: WlrLayer.Background
+    exclusionMode: ExclusionMode.Ignore
+    color: "#13141c"
+    Image {
+      anchors.fill: parent
+      source: Quickshell.env("OSD_WALLPAPER") || ""
+      fillMode: Image.PreserveAspectCrop
+      opacity: 0.76
+    }
+  }
   KeyboardOsd {
     id: osd
     property int openings: 0
@@ -88,7 +103,17 @@ if [[ ${2:-} == --interactive ]]; then
   cp tests/Preview.qml "$work/config/shell.qml"
   exec qs -p "$work/config" --no-color
 fi
-echo 'output * mode 800x500' > "$work/sway.conf"
+if [[ ${2:-} == --preview ]]; then
+  # Use a packaged theme in the disposable HOME for reproducible screenshots.
+  theme=/usr/share/omarchy/themes/tokyo-night
+  mkdir -p "$work/.local/state/omarchy/current/theme"
+  cp "$theme/colors.toml" "$work/.local/state/omarchy/current/theme/"
+  test -r "$theme/backgrounds/4-sunset-lake.webp"
+  export OSD_WALLPAPER="file://$theme/backgrounds/4-sunset-lake.webp"
+  echo 'output * mode 1200x640 scale 2' > "$work/sway.conf"
+else
+  echo 'output * mode 800x500' > "$work/sway.conf"
+fi
 sway -c "$work/sway.conf" >"$work/sway.log" 2>&1 &
 compositor=$!
 cleanup() {
@@ -260,13 +285,17 @@ QML
   exit
 fi
 start
-[[ $(ipc wiz.keyboard-osd version) == 1.1.0 ]]
+[[ $(ipc wiz.keyboard-osd version) == "$(jq -r .version manifest.json)" ]]
 check '[false,"","mru",["us"]]'
 ipc fixture layout 'hl-virtual-keyboard-1,Russian'
 check '[false,"","mru",["us"]]'
 # The production double-Shift event commits without any chooser phase.
 ipc fixture gesture toggle
 check '[false,"RU","mru",["ru","us"]]'
+if [[ ${2:-} == --preview ]]; then
+  sleep .35
+  grim "$work/indicator.png"
+fi
 ipc fixture gesture toggle
 check '[false,"EN","mru",["us","ru"]]'
 [[ $(ipc fixture openings) == 0 ]]

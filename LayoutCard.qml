@@ -7,6 +7,7 @@ BorderSurface {
   id: card
   readonly property var paletteRoles: Commons.Color.popups
   readonly property var typeScale: Commons.Style.font
+  required property string pluginVersion
   property string label: ""
   property bool shown: false
   property var selection: null
@@ -228,6 +229,19 @@ BorderSurface {
       command: "mode"
       symbol: card.menu ? card.menu.mode : "mru"
       description: symbol === "cycle" ? qsTr("Cycle") : qsTr("Pair")
+      Text {
+        anchors.top: parent.bottom
+        anchors.horizontalCenter: parent.horizontalCenter
+        width: parent.width + Commons.Style.space(8)
+        horizontalAlignment: Text.AlignHCenter
+        text: "v" + card.pluginVersion
+        textFormat: Text.PlainText
+        font.family: card.typeScale.family
+        font.pixelSize: card.typeScale.bodySmall
+        fontSizeMode: Text.HorizontalFit
+        color: card.paletteRoles.text
+        opacity: 0.68
+      }
     }
     Column {
       leftPadding: Commons.Style.space(8)

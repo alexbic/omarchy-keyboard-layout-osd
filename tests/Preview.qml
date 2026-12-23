@@ -8,7 +8,7 @@ ShellRoot {
 
   FloatingWindow {
     id: preview
-    title: "Keyboard Layout OSD 1.1.0 · Тест"
+    title: "Keyboard Layout OSD " + osd.pluginVersion + " · Тест"
     implicitWidth: 720
     implicitHeight: 630
     color: "#17212d"
@@ -448,6 +448,7 @@ ShellRoot {
       // Keep the visual feedback on the display containing the preview.
       LayoutCard {
         id: previewCard
+        pluginVersion: osd.pluginVersion
         anchors.centerIn: parent
         shown: !keys.learning && (osd.showing || osd.expanded)
         label: osd.layout

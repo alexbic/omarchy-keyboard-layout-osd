@@ -21,7 +21,8 @@ TRIAL = CONFIG / "omarchy" / (".trial-" + ID)
 OLD = TRIAL / "previous"
 BINDINGS = CONFIG / "hypr/bindings.lua"
 PANEL_FILES = ("KeyboardOsd.qml", "LayoutModel.js", "LayoutCard.qml")
-FILES = ("bindings.lua", "README.md", "DEVELOPMENT.md", "LICENSE", "chooser.png", "preview.png")
+FILES = ("bindings.lua", "README.md", "DEVELOPMENT.md", "LICENSE",
+         "chooser.png", "indicator.png", "preview.png")
 
 
 def run(*args):

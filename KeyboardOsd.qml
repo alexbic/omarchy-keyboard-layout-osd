@@ -8,6 +8,7 @@ import "LayoutModel.js" as Model
 Item {
   id: root
 
+  readonly property string pluginVersion: "1.1.0"
   property string layout: ""
   property bool showing: false
   property bool overlayEnabled: true
@@ -175,7 +176,7 @@ Item {
 
   IpcHandler {
     target: "wiz.keyboard-osd"
-    function version(): string { return "1.1.0" }
+    function version(): string { return root.pluginVersion }
     function switchingMode(): string { return root.saved.mode }
     function test(value: string): string {
       root.showLabel(Model.labelFor(value))
@@ -249,6 +250,7 @@ Item {
 
     LayoutCard {
       id: card
+      pluginVersion: root.pluginVersion
       anchors.centerIn: parent
       label: root.layout
       shown: root.showing || root.expanded
