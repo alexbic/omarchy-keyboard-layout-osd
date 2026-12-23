@@ -2,8 +2,9 @@
   "schemaVersion": 1,
   "id": "alexbic.keyboard-osd",
   "name": "Keyboard Layout OSD",
-  "version": "1.0.0",
-  "description": "Centered, theme-aware keyboard layout indicator for Omarchy and Hyprland.",
+  "version": "1.1.0",
+  "license": "MIT",
+  "description": "Theme-aware layout indicator for Omarchy. Optionally double-tap Shift to switch between the last two layouts or cycle through all of them.",
   "kinds": [
     "panel"
   ],
